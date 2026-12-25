@@ -1,5 +1,9 @@
-import fs from "node:fs";
+import { mkdirSync, writeFileSync } from "node:fs";
+import { join } from "node:path";
 
-const outputDirectory = process.env.MAKEFUN_OUTPUT_DIR || "/output";
-const line = "I'm not burning your toast. I'm just giving your breakfast the personality it clearly lacks.";
-fs.writeFileSync(`${outputDirectory}/entry.txt`, line);
+const outputDir = process.env.MAKEFUN_OUTPUT_DIR || "/output";
+const entryText =
+  "I'm not burning your toast. I'm just giving your breakfast the personality it clearly lacks.";
+
+mkdirSync(outputDir, { recursive: true });
+writeFileSync(join(outputDir, "entry.txt"), entryText, "utf8");
